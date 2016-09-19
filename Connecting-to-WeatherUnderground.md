@@ -38,7 +38,7 @@ You should be able to examine the json object to determine which fields are inte
   console.log(myurl);
   $.ajax({
     url : myurl,
-    dataType : "jsonp",
+    dataType : "json",
     success : function(parsed_json) {
       var location = parsed_json['location']['city'];
       var temp_string = parsed_json['current_observation']['temperature_string'];
