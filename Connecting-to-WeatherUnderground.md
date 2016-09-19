@@ -23,11 +23,11 @@ to see what will be returned in the JSON object.
   console.log(myurl);
   $.ajax({
     url : myurl,
-    dataType : "jsonp",
+    dataType : "json",
     success : function(data) {
         console.log(data);
     }
-  }
+  });
 ```
 You should be able to examine the json object to determine which fields are interesting to you. 
 - You can display any of them that you find important.  For this example, we will look at the the city, current temperature, and current weather.  Then we will update the weather id div with html we generate from this data.
