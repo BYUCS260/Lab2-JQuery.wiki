@@ -101,7 +101,7 @@ Notice that we are passing getJSON an anonymous function that will be called whe
 <script>
 $(document).ready(function() {
 $( "#cityfield" ).keyup(function() {
-  $.getJSON("https://students.cs.byu.edu/~clement/CS360/ajax/getcity.cgi?q=P",function(data) {
+  $.getJSON("http://bioresearch.byu.edu/cs260/jquery/getcity.cgi?q=P",function(data) {
     var everything;
     everything = "<ul>";
     $.each(data, function(i,item) {
@@ -127,7 +127,7 @@ You can chain these callback functions to select the <a href="http://api.jquery.
 Notice that the fail callback allows you to access the responseText directly.
 - Now we want to pass it the real characters from the form to the REST service.  We will append the characters the user has typed to the end of the URL.
 ```
-var url = "https://students.cs.byu.edu/~clement/CS360/ajax/getcity.cgi?q="+$("#cityfield").val();
+var url = "http://bioresearch.byu.edu/cs260/jquery/getcity.cgi?q=P"+$("#cityfield").val();
 $.getJSON(url,function(data) {
 ```
 - Now you should have a fully working Hint system.  Congratulations!
