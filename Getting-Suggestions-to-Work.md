@@ -8,12 +8,12 @@
 </head>
 <body>
 <form>
-Enter A Utah City: <input type="text" id="cityfield" value=""><br>
+Enter A Utah City: <input type="text" id="cityField" value=""><br>
 Suggestion: <span id="txtHint">Empty</span>
-<input id="button" type="submit" value="Submit">
+<input id="weatherButton" type="submit" value="Submit">
 </form>
 <p>City</p>
-<textarea id="dispcity">No City</textarea>
+<textarea id="displayCity">No City</textarea>
 <p>Current Weather</p>
 <div id="weather">No weather</div>
 
@@ -26,7 +26,7 @@ Suggestion: <span id="txtHint">Empty</span>
 ```
 <script>
 $(document).ready(function() {
-$( "#cityfield" ).keyup(function() {
+$( "#cityField" ).keyup(function() {
   alert( "Handler for .keyup() called." );
 });
 });
@@ -36,7 +36,7 @@ $( "#cityfield" ).keyup(function() {
 - Now prove to yourself that you can modify the txtHint span
 ```
 
-$( "#cityfield" ).keyup(function() {
+$( "#cityField" ).keyup(function() {
   $("#txtHint").text("Keyup");
 });
 
@@ -44,7 +44,7 @@ $( "#cityfield" ).keyup(function() {
 - Now show that you can get the value from the cityfield form.
 ```
 
-$( "#cityfield" ).keyup(function() {
+$( "#cityField" ).keyup(function() {
   $("#txtHint").text("Keyup "+$("#cityfield").val());
 });
 
@@ -75,13 +75,13 @@ $.ajax({
 You ought to be familiar with using console.log in conjunction with the <a href="https://developer.chrome.com/devtools">javascript console</a> in your browser to debug your code.
 
 ```
-$( "#cityfield" ).keyup(function() {
+$( "#cityField" ).keyup(function() {
   $.getJSON("staticCity.txt",function(data) {
     console.log("Got "+data);
     console.log("Got "+data[0]);
     console.log("Got "+data[0].city);
   });
-  $("#txtHint").text("Keyup "+$("#cityfield").val());
+  $("#txtHint").text("Keyup "+$("#cityField").val());
 });
 ```
 Notice that we are passing getJSON an anonymous function that will be called when the Ajax response is received.
@@ -100,7 +100,7 @@ Notice that we are passing getJSON an anonymous function that will be called whe
 ```
 <script>
 $(document).ready(function() {
-$( "#cityfield" ).keyup(function() {
+$( "#cityField" ).keyup(function() {
   $.getJSON("http://bioresearch.byu.edu/cs260/jquery/getcity.cgi?q=P",function(data) {
     var everything;
     everything = "<ul>";
@@ -127,7 +127,7 @@ You can chain these callback functions to select the <a href="http://api.jquery.
 Notice that the fail callback allows you to access the responseText directly.
 - Now we want to pass it the real characters from the form to the REST service.  We will append the characters the user has typed to the end of the URL.
 ```
-var url = "http://bioresearch.byu.edu/cs260/jquery/getcity.cgi?q=P"+$("#cityfield").val();
+var url = "http://bioresearch.byu.edu/cs260/jquery/getcity.cgi?q="+$("#cityField").val();
 $.getJSON(url,function(data) {
 ```
 - Now you should have a fully working Hint system.  Congratulations!
