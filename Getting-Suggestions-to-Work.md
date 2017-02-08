@@ -41,11 +41,11 @@ $( "#cityField" ).keyup(function() {
 });
 
 ```
-- Now show that you can get the value from the cityfield form.
+- Now show that you can get the value from the cityField form.
 ```
 
 $( "#cityField" ).keyup(function() {
-  $("#txtHint").text("Keyup "+$("#cityfield").val());
+  $("#txtHint").text("Keyup "+$("#cityField").val());
 });
 
 ```
