@@ -3,7 +3,7 @@ This part is pretty easy, but you need to integrate it with the Hints functional
 - Lets add the submit button behavior.  The first part of the process will be to catch the button event and fill in the City textarea.  First, set up a click callback function.  We want to prevent the default behavior of reloading the page on submit.
 ```
 $("#weatherButton").click(function(e){
-  var value = $("#cityfield").val();
+  var value = $("#cityField").val();
   console.log(value);
   e.preventDefault();
 });
