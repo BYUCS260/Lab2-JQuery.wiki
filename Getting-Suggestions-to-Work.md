@@ -52,18 +52,23 @@ $( "#cityField" ).keyup(function() {
 - At this point you have a dynamic page, but you would like to get some real data to put into the Suggestion span.  Lets start with a baby step and create some fake <a href="http://www.json.org/">JSON</a> data that we can pretend came from a <a href="https://github.com/tfredrich/RestApiTutorial.com/raw/master/media/RESTful%20Best%20Practices-v1_2.pdf">REST</a>ful service.
 <p>
 Create a file <a href="http://students.cs.byu.edu/~clement/CS360/jquery/staticCity.txt">staticCity.txt</a> with the following content:
+
 ```
 [
 {"city":"Provo"},
 {"city":"Lehi"}
 ]
 ```
+
 You will want to make sure you can read this  array of two city entries before you talk to a live service.
 We are going to show you the <a href="http://api.jquery.com/jquery.getjson/">getJSON</a> shorthand Ajax function 
+
 ```
 jQuery.getJSON( url [, data ] [, success ] )
 ```
+
 which is equivalent to 
+
 ```
 $.ajax({
   dataType: "json",
@@ -72,6 +77,7 @@ $.ajax({
   success: success
 });
 ```
+
 You ought to be familiar with using console.log in conjunction with the <a href="https://developer.chrome.com/devtools">javascript console</a> in your browser to debug your code.
 
 ```
@@ -84,8 +90,10 @@ $( "#cityField" ).keyup(function() {
   $("#txtHint").text("Keyup "+$("#cityField").val());
 });
 ```
+
 Notice that we are passing getJSON an anonymous function that will be called when the Ajax response is received.
 - Now lets write the response as an unordered list into the Suggestion span with id #txtHint.
+
 ```
   var everything;
   everything = "<ul>";
@@ -96,7 +104,9 @@ Notice that we are passing getJSON an anonymous function that will be called whe
   everything += "</ul>";
   $("#txtHint").html(everything);
 ```
+
 - Now it is time to call a real RESTful service.  There are a lot of things that could go wrong, so it is a good idea to catch errors so that you can figure out what is wrong. This service takes a query parameter following ? in the URL.  So lets start by passing it a "P" to get all cities that start with a P.
+
 ```
 <script>
 $(document).ready(function() {
@@ -126,10 +136,12 @@ $( "#cityField" ).keyup(function() {
 You can chain these callback functions to select the <a href="http://api.jquery.com/jquery.ajax/">events</a> you would like to be notified of.  
 Notice that the fail callback allows you to access the responseText directly.
 - Now we want to pass it the real characters from the form to the REST service.  We will append the characters the user has typed to the end of the URL.
+
 ```
 var url = "http://bioresearch.byu.edu/cs260/jquery/getcity.cgi?q="+$("#cityField").val();
 $.getJSON(url,function(data) {
 ```
+
 - Now you should have a fully working Hint system.  Congratulations!
 </ol>
 
