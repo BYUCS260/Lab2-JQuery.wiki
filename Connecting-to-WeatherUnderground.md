@@ -6,16 +6,21 @@ The following steps will help you to be successful in this lab.
 
 - You will need to apply for an API key that will be placed into the URL to query the weather.
 - Use this URL key to experiment with queries in the URL field of your browser.  You should be able to enter something like
+
 ```
 https://api.wunderground.com/api/APIKEY/geolookup/conditions/q/Utah/Provo.json
 ```
+
 to see what will be returned in the JSON object.  
 - Use the ID tag on the <a href="http://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model">DOM</a> entry for the weather div to fill in the weather.  In our example, the id is weather.
+
 ```
 <p>Current Weather</p>
 <div id="weather">No weather</div>
 ```
-- In this example, we will be using the jquery ajax method to retrieve the content.  Inside of the callback for the submit button, you can put something like this to test the ajax call.
+
+- In this example, we will be using the jquery ajax method to retrieve the content.  Inside of the callback for the submit button, you can add something like this to test the ajax call.
+
 ```
   var myurl= "https://api.wunderground.com/api/APIKEY/geolookup/conditions/q/UT/";
   myurl += value;
@@ -29,8 +34,10 @@ to see what will be returned in the JSON object.
     }
   });
 ```
+
 You should be able to examine the json object to determine which fields are interesting to you. 
 - You can display any of them that you find important.  For this example, we will look at the the city, current temperature, and current weather.  Then we will update the weather id div with html we generate from this data.
+
 ```
   var myurl= "https://api.wunderground.com/api/APIKEY/geolookup/conditions/q/UT/";
   myurl += value;
