@@ -83,14 +83,14 @@ You ought to be familiar with using console.log in conjunction with the <a href=
 ```
 $( "#cityField" ).keyup(function() {
   $.getJSON("staticCity.txt",function(data) {
-    console.log("Got "+data);
-    console.log("Got "+data[0]);
+    console.log(data);
+    console.log(data[0]);
     console.log("Got "+data[0].city);
   });
   $("#txtHint").text("Keyup "+$("#cityField").val());
 });
 ```
-
+Open the console in your chrome debugger to see the data that is returned from the Ajax call.
 Notice that we are passing getJSON an anonymous function that will be called when the Ajax response is received.
 - Now lets write the response as an unordered list into the Suggestion span with id #txtHint.
 
