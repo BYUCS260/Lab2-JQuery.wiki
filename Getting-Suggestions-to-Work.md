@@ -129,8 +129,7 @@ $( "#cityField" ).keyup(function() {
     console.log("incoming "+jqXHR.responseText);
   })
   .always(function() { console.log('getJSON request ended!');
-  })
-  .complete(function() { console.log("complete"); });
+  });
 });
 });
 </script>
