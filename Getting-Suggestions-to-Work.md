@@ -3,8 +3,11 @@
 <html>
 <head>
 <title>City Finder</title>
-<script src="https://code.jquery.com/jquery-1.10.2.js"></script>
-
+<script
+  src="http://code.jquery.com/jquery-3.2.1.min.js"
+  integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+  crossorigin="anonymous">
+</script>
 </head>
 <body>
 <form>
@@ -104,7 +107,7 @@ Notice that we are passing getJSON an anonymous function that will be called whe
   everything += "</ul>";
   $("#txtHint").html(everything);
 ```
-
+- Notice that we are calling the Jquery "each" function.  You can tell when Jquery is being used by the $.  You can find details in the [Jquery documentation](http://api.jquery.com/jquery.each/).
 - Now it is time to call a real RESTful service.  There are a lot of things that could go wrong, so it is a good idea to catch errors so that you can figure out what is wrong. This service takes a query parameter following ? in the URL.  So lets start by passing it a "P" to get all cities that start with a P.
 
 ```
