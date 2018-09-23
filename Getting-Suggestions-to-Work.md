@@ -4,9 +4,7 @@
 <head>
 <title>City Finder</title>
 <script
-  src="http://code.jquery.com/jquery-3.2.1.min.js"
-  integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
-  crossorigin="anonymous">
+  src="http://code.jquery.com/jquery-3.2.1.min.js">
 </script>
 </head>
 <body>
