@@ -27,9 +27,9 @@ Suggestion: <span id="txtHint">Empty</span>
 ```
 <script>
 $(document).ready(function() {
-$( "#cityField" ).keyup(function() {
-  alert( "Handler for .keyup() called." );
-});
+  $( "#cityField" ).keyup(function() {
+    alert( "Handler for .keyup() called." );
+  });
 });
 </script>
 ```
